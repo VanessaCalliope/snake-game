@@ -4,7 +4,7 @@
 
 ## Как открыть
 
-Открой игру онлайн: 
+Открой игру онлайн: https://vanessacalliope.github.io/snake-game/
 
 ## Что сейчас готово
 
