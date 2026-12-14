@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Змейка</title>
+</head>
+<body>
+<script>
+// ===== Настройки игры =====
+const COLS = 20;
+const ROWS = 20;
+const CELL = 24; // размер одной клетки в пикселях (нужен только для рисования)
+
+// Цвета в одном месте, чтобы легко менять
+const COLORS = {
+  page: '#14201a',
+  text: '#d9e8dc',
+  field: '#0c130f',
+  line: '#1f3027',
+};
+
+// ===== Оформление страницы (то, что обычно делает CSS) =====
+document.body.style.margin = '0';
+document.body.style.minHeight = '100vh';
+document.body.style.display = 'flex';
+document.body.style.flexDirection = 'column';
+document.body.style.alignItems = 'center';
+document.body.style.justifyContent = 'center';
+document.body.style.gap = '12px';
+document.body.style.background = COLORS.page;
+document.body.style.color = COLORS.text;
+document.body.style.fontFamily = 'system-ui, sans-serif';
+
+// ===== Заголовок и холст создаём из JS =====
+const title = document.createElement('h1');
+title.textContent = 'Змейка';
+title.style.margin = '0';
+title.style.fontSize = '1.5rem';
+document.body.appendChild(title);
+
+const canvas = document.createElement('canvas');
+canvas.width = COLS * CELL;   // ширина в пикселях = клетки * размер клетки
+canvas.height = ROWS * CELL;
+canvas.style.maxWidth = '100%';  // на узком экране не вылезает
+canvas.style.height = 'auto';
+canvas.style.border = '2px solid ' + COLORS.line;
+canvas.style.borderRadius = '6px';
+document.body.appendChild(canvas);
+
+const ctx = canvas.getContext('2d');
+
+// ===== Рисование пустого поля =====
+function drawField() {
+  // Фон поля
+  ctx.fillStyle = COLORS.field;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Сетка (потом можно убрать)
+  ctx.strokeStyle = COLORS.line;
+  ctx.lineWidth = 1;
+  for (let x = 1; x < COLS; x++) {
+    ctx.beginPath();
+    ctx.moveTo(x * CELL + 0.5, 0);
+    ctx.lineTo(x * CELL + 0.5, canvas.height);
+    ctx.stroke();
+  }
+  for (let y = 1; y < ROWS; y++) {
+    ctx.beginPath();
+    ctx.moveTo(0, y * CELL + 0.5);
+    ctx.lineTo(canvas.width, y * CELL + 0.5);
+    ctx.stroke();
+  }
+}
+
+drawField();
+
+</script>
+</body>
+</html>
